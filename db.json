@@ -1,0 +1,49 @@
+{
+  "presentations": [
+    {
+      "id": "1",
+      "title": "Mein M294 Projekt",
+      "event": "Projektvorstellung Modul 294",
+      "date": "2026-12-18",
+      "durationMinutes": 10,
+      "status": "Bereit",
+      "isLive": false,
+      "currentSlide": 0,
+      "slides": [
+        { "heading": "Begrüssung", "notes": "Kurz vorstellen, Thema nennen." },
+        { "heading": "Die Idee", "notes": "Problem: Notizen auf dem Handy, Steuerung vom Handy." },
+        { "heading": "Demo", "notes": "Handy zeigen, auf Weiter tippen." }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Ferien in Japan",
+      "event": "Familienabend",
+      "date": "2027-01-06",
+      "durationMinutes": 20,
+      "status": "Entwurf",
+      "isLive": false,
+      "currentSlide": 0,
+      "slides": [
+        { "heading": "Tokio", "notes": "Erster Tag, Shibuya erwähnen." },
+        { "heading": "Kyoto", "notes": "Tempel, Bambuswald." }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Wie funktioniert React?",
+      "event": "Lerngruppe",
+      "date": "2026-12-15",
+      "durationMinutes": 15,
+      "status": "Entwurf",
+      "isLive": false,
+      "currentSlide": 0,
+      "slides": [
+        { "heading": "Komponenten", "notes": "Funktionen, die JSX zurückgeben." },
+        { "heading": "State", "notes": "useState, neu rendern." },
+        { "heading": "Effekte", "notes": "useEffect für fetch." },
+        { "heading": "Routing", "notes": "Eine Seite pro Adresse." }
+      ]
+    }
+  ]
+}
