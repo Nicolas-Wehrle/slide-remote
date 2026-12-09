@@ -1,0 +1,387 @@
+/* ===== SlideRemote: dark theme ===== */
+/* || WRITTEN BY AI ||*/
+
+/* Font: Inter from Google Fonts. Without internet, the browser uses system-ui instead. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* --- Colors and sizes, defined once and used everywhere with var(--name) --- */
+:root {
+  color-scheme: dark;
+
+  --bg: #111010;
+  --surface: #161514;
+  --surface-2: #1f1d1b;
+  --surface-3: #262422;
+  --border: #262422;
+  --border-strong: #34312e;
+
+  --text: #f2eee8;
+  --text-muted: #a8a29a;
+
+  --accent: #ff6a55;
+  --accent-soft: rgba(255, 106, 85, 0.12);
+  --danger: #ff8a7a;
+  --danger-soft: rgba(255, 106, 85, 0.1);
+  --success: #8fd6a2;
+  --success-soft: rgba(120, 200, 140, 0.12);
+
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* --- Basics --- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0 0 0.25rem; letter-spacing: -0.02em; line-height: 1.25; }
+h1 { font-size: 2rem; font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--text); text-decoration: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.muted { color: var(--text-muted); }
+
+/* --- Header and navigation --- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 60px;
+  padding: 0 max(1.5rem, calc((100vw - 1100px) / 2));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/* The logo comes from public/logo.svg and is drawn in front of the name */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  background: url("/logo.svg") center / contain no-repeat;
+}
+
+nav { display: flex; gap: 4px; margin-right: auto; }
+nav a {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: color 0.15s, background 0.15s;
+}
+nav a:hover { color: var(--text); }
+nav a.active { color: var(--text); background: var(--surface-3); font-weight: 500; }
+
+/* --- Page area --- */
+main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* A link at the very top of a page (e.g. "← Alle Präsentationen") */
+section > a:first-child {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+}
+section > a:first-child:hover { color: var(--text); }
+
+/* --- Buttons (also for Links with className="btn") --- */
+.btn, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover, button:hover { background: var(--surface-2); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
+.btn-primary:hover { background: #ffffff; border-color: #ffffff; }
+
+.btn-danger { color: var(--danger); }
+.btn-danger:hover { background: var(--danger-soft); }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row-end { justify-content: flex-end; }
+
+/* --- Start page --- */
+/* Two columns: text on the left, the drawing (public/hero.svg) on the right */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 0 3.5rem;
+}
+.hero h1 { font-size: clamp(2.25rem, 4.5vw, 3.25rem); line-height: 1.08; letter-spacing: -0.035em; }
+.hero p { font-size: 1.05rem; margin: 1rem 0 1.75rem; max-width: 440px; }
+.hero .btn { height: 44px; padding: 0 20px; }
+.hero-image { width: 100%; height: auto; display: block; }
+
+/* The three steps below: numbered boxes. The number comes from a CSS counter, not from JSX. */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.steps li::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.steps p { margin: 0; }
+
+/* --- The list: one row per presentation, inside one bordered box --- */
+.card-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* Each card is a row: text on the left, the button on the right */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.25rem;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.card:last-child { border-bottom: 0; }
+.card:hover { background: var(--surface-2); }
+.card > * { grid-column: 1; }
+.card > .btn { grid-column: 2; grid-row: 1 / span 3; }
+.card h3 { margin: 6px 0 2px; font-size: 16px; }
+.card p { margin: 0; }
+.card-head { display: flex; gap: 6px; }
+
+/* --- Status labels --- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.badge-live { background: var(--accent-soft); color: var(--accent); }
+.badge-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* --- Slides with notes (detail page) --- */
+.slide-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.slide-list li { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.slide-list li:last-child { border-bottom: 0; }
+.slide-list h3 { margin: 0 0 4px; }
+.notes { margin: 0; color: var(--text-muted); white-space: pre-wrap; }
+
+/* --- Loading, messages --- */
+.loading { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+.loading::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.alert { padding: 12px 14px; border: 1px solid; border-radius: var(--radius-sm); }
+.alert-error { background: var(--danger-soft); border-color: rgba(255, 106, 85, 0.35); color: var(--danger); }
+.alert-success { background: var(--success-soft); border-color: rgba(120, 200, 140, 0.35); color: var(--success); }
+
+/* --- Forms (lessons 05, 06, 08) --- */
+form { display: grid; gap: 1rem; max-width: 640px; }
+.field { display: grid; gap: 6px; }
+label, legend { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+input, select, textarea {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+textarea { height: auto; min-height: 90px; padding: 10px 12px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--text-muted); }
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea { border-color: var(--danger); }
+.error { font-size: 13px; color: var(--danger); }
+
+fieldset {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* --- Present mode on the PC (lesson 09) --- */
+.present {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 4vw;
+  background: #000;
+  text-align: center;
+}
+.present h1 { font-size: clamp(2.5rem, 7vw, 6rem); }
+.present-footer {
+  position: fixed;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* --- Phone remote (lesson 10) --- */
+.remote { display: grid; gap: 14px; max-width: 480px; margin: 0 auto; }
+.remote-counter { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 13px; }
+.remote-notes {
+  min-height: 35vh;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 16px;
+  white-space: pre-wrap;
+}
+.remote-buttons { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+.remote-buttons button { height: 60px; border-radius: 12px; font-size: 15px; }
+.remote-buttons button:last-child { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
+
+/* ===== Animations: short and quiet ===== */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Every page fades in when you switch to it (React Router puts a new element into <main>) */
+main > * { animation: fade-in 0.25s var(--ease-out) backwards; }
+
+/* Rows appear one after another ("backwards": afterwards normal styles and hover apply again) */
+.card-list > li,
+.slide-list > li { animation: fade-in 0.3s var(--ease-out) backwards; }
+.card-list > li:nth-child(2), .slide-list > li:nth-child(2) { animation-delay: 0.04s; }
+.card-list > li:nth-child(3), .slide-list > li:nth-child(3) { animation-delay: 0.08s; }
+.card-list > li:nth-child(4), .slide-list > li:nth-child(4) { animation-delay: 0.12s; }
+.card-list > li:nth-child(n + 5), .slide-list > li:nth-child(n + 5) { animation-delay: 0.16s; }
+
+/* Start page: the drawing and the steps come in a little after the text */
+.hero-image { animation: fade-in 0.5s var(--ease-out) 0.1s backwards; }
+.steps li { animation: fade-in 0.4s var(--ease-out) backwards; }
+.steps li:nth-child(2) { animation-delay: 0.06s; }
+.steps li:nth-child(3) { animation-delay: 0.12s; }
+
+/* Present mode: every new slide slides in (in lesson 09 the slide gets key={index}) */
+.present-slide { animation: slide-in 0.3s var(--ease-out); }
+
+/* People who turned off animations in their system settings get none */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* --- Small screens (phone) --- */
+@media (max-width: 600px) {
+  header { gap: 1rem; padding: 0 1rem; }
+  .brand { font-size: 0; }
+  main { padding: 1.5rem 1rem 3rem; }
+  .card { grid-template-columns: 1fr; row-gap: 10px; }
+  .card > .btn { grid-column: 1; grid-row: auto; justify-self: start; }
+  .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 1.5rem; }
+  .steps { grid-template-columns: 1fr; }
+}
